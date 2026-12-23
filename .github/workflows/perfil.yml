@@ -1,0 +1,38 @@
+name: perfil
+on:
+  schedule:
+    - cron: '17 9 * * *' # 06:17 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Desenhar o sinal com as contribuições de hoje
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='{ user(login: "Martins-Lucaas") { contributionsCollection { contributionCalendar { weeks { contributionDays { contributionCount } } } } } }' > /tmp/dias.json
+          node sinal.mjs < /tmp/dias.json
+      - name: Baixar os cartões de estatísticas
+        run: |
+          api=https://github-stats-extended.vercel.app/api
+          visual='locale=pt-br&disable_animations=true&bg_color=050912&title_color=f0a45b&icon_color=63caff&ring_color=63caff&text_color=f4f8ff&border_color=1d2b45&border_radius=14'
+          baixar() { # o serviço devolve HTTP 200 até quando falha; nesse caso fica o cartão anterior
+            if curl -s --max-time 30 --retry 3 -o /tmp/cartao.svg "$api$2&username=Martins-Lucaas&$visual" && grep -q card-bg /tmp/cartao.svg
+            then mv /tmp/cartao.svg "assets/$1.svg"
+            else echo "::warning::assets/$1.svg não foi atualizado"
+            fi
+          }
+          baixar stats '?show_icons=true&include_all_commits=true&line_height=37'
+          baixar linguagens '/top-langs/?layout=compact&langs_count=14&hide=assembly,C,swig,batchfile'
+      - name: Publicar se mudou
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'Atualiza o perfil'
+          git push
