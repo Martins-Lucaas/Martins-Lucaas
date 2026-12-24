@@ -11,7 +11,7 @@ No dia a dia uso C/C++, Python, ROS 2, STM32, ESP32, Altium, KiCad e Flutter.
 ## Estatísticas
 
 <p align="center">
-<img src="assets/stats.svg" width="463" alt="Estatísticas do Lucas no GitHub: estrelas, commits, pull requests, issues e nota geral."> <img src="assets/linguagens.svg" alt="Linguagens que o Lucas mais usa no GitHub, em porcentagem.">
+<img src="assets/stats.svg" width="463" alt="Estatísticas: estrelas, commits, pull requests, issues e nota geral."> <img src="assets/linguagens.svg" alt="Linguagens que o Lucas mais usa no GitHub, em porcentagem.">
 </p>
 
 Tem um projeto em mente? [Escreva para mim](mailto:lucaspmartins14@gmail.com).
